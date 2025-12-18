@@ -1,0 +1,150 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captcha-Generator</title>
+</head>
+
+<body>
+
+<style>
+    body {
+        background-color: #e3bdef;
+    }
+
+    #captchaBackground {
+        height: 200px;
+        width: 250px;
+        background-color: #7b807f;
+        background-image: url();
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    #captcha {
+        margin-bottom: 16px;
+        font-size: 30px;
+        letter-spacing: 3px;
+
+    }
+
+
+    .center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #submit {
+        margin-top: 32px;
+        margin-bottom: 32px ;
+
+    }
+
+    #textBox {
+        height: 25px;
+
+    }
+
+   #submit {
+    color: white;
+    background: black;
+    border: none;
+    padding: 3px;
+    border-radius: 2px;
+}
+
+    .redText {
+        color: red;
+        font-weight: bold;
+    }
+
+    .greenText {
+         color: green;
+        font-weight: bold;
+
+    }
+
+
+
+</style>
+
+<div class="center">
+   <h1>Captcha Validator</h1>
+   <div id="captchaBackground">         
+    <span id="captcha">captchaText</span>
+    <input type="text" name="" id="textBox">     
+    <div id="button">
+        <input type="submit" value="submit" id="submit">
+        <button id="refresh" type="submit">Refresh</button>
+        <span id="output"></span>
+    </div>
+
+
+   </div> 
+
+
+</div>
+
+
+<script>
+    const captchaText = document.querySelector("#captcha");
+    const userText = document.querySelector("#textBox");
+    const submitButton = document.querySelector("#submit");
+    const output = document.querySelector("#output");
+    const refreshButton = document.querySelector("#refresh");
+
+    const alphaNums = [
+        '0','1','2','3','4','5','6','7','8','9',
+        'a','b','c','d','e','f','g','h','i','j','k','l','m',
+        'n','o','p','q','r','s','t','u','v','w','x','y','z',
+        'A','B','C','D','E','F','G','H','I','J','K','L','M',
+        'N','O','P','Q','R','S','T','U','V','W','X','Y','Z'
+    ];
+
+    function generateCaptcha() {
+        let arr = [];
+        for (let i = 0; i < 7; i++) {
+            arr.push(alphaNums[Math.floor(Math.random() * alphaNums.length)]);
+        }
+        captchaText.innerHTML = arr.join('');
+    }
+
+    // Generate on load
+    generateCaptcha();
+
+    refreshButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        generateCaptcha();
+        output.innerHTML = "";
+        userText.value = "";
+    });
+
+    submitButton.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        if (userText.value === "") {
+            output.innerHTML = "Please enter captcha";
+            output.className = "redText";
+        } 
+        else if (userText.value === captchaText.innerHTML) {
+            output.innerHTML = "Correct!";
+            output.className = "greenText";
+        } 
+        else {
+            output.innerHTML = "Incorrect, try again";
+            output.className = "redText";
+            generateCaptcha();
+        }
+    });
+</script>
+
+
+
+</body>
+</html> 
+
+
